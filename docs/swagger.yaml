@@ -1,0 +1,1517 @@
+basePath: /
+definitions:
+  web.APICommentDoc:
+    properties:
+      authorName:
+        type: string
+      body:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      newsArticleId:
+        type: integer
+      updatedAt:
+        type: string
+    type: object
+  web.APICommentResponseDoc:
+    properties:
+      data:
+        $ref: '#/definitions/web.APICommentDoc'
+    type: object
+  web.APIErrorBodyDoc:
+    properties:
+      code:
+        type: string
+      fields:
+        additionalProperties:
+          type: string
+        type: object
+      message:
+        type: string
+    type: object
+  web.APIErrorResponseDoc:
+    properties:
+      error:
+        $ref: '#/definitions/web.APIErrorBodyDoc'
+    type: object
+  web.APIGameDoc:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      slug:
+        type: string
+    type: object
+  web.APIGameResponseDoc:
+    properties:
+      data:
+        $ref: '#/definitions/web.APIGameDoc'
+    type: object
+  web.APIHistoryEventDoc:
+    properties:
+      date:
+        type: string
+      event:
+        type: string
+      id:
+        type: integer
+      title:
+        type: string
+    type: object
+  web.APIHistoryResponseDoc:
+    properties:
+      data:
+        $ref: '#/definitions/web.APIHistoryEventDoc'
+    type: object
+  web.APIMatchDoc:
+    properties:
+      date:
+        type: string
+      event:
+        type: string
+      game:
+        type: string
+      id:
+        type: integer
+      opponent:
+        type: string
+      score:
+        type: string
+      status:
+        type: string
+      teamId:
+        type: integer
+      teams:
+        items:
+          $ref: '#/definitions/web.APIMatchTeamDoc'
+        type: array
+    type: object
+  web.APIMatchPlayerDoc:
+    properties:
+      assists:
+        type: string
+      deaths:
+        type: string
+      kills:
+        type: string
+      nickname:
+        type: string
+    type: object
+  web.APIMatchResponseDoc:
+    properties:
+      data:
+        $ref: '#/definitions/web.APIMatchDoc'
+    type: object
+  web.APIMatchTeamDoc:
+    properties:
+      name:
+        type: string
+      players:
+        items:
+          $ref: '#/definitions/web.APIMatchPlayerDoc'
+        type: array
+    type: object
+  web.APINewsArticleDoc:
+    properties:
+      body:
+        type: string
+      content:
+        type: string
+      date:
+        type: string
+      featured:
+        type: boolean
+      game:
+        type: string
+      id:
+        type: integer
+      image:
+        type: string
+      title:
+        type: string
+    type: object
+  web.APINewsResponseDoc:
+    properties:
+      data:
+        $ref: '#/definitions/web.APINewsArticleDoc'
+    type: object
+  web.APIPaginatedCommentResponseDoc:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/web.APICommentDoc'
+        type: array
+      meta:
+        $ref: '#/definitions/web.APIPaginationMetaDoc'
+    type: object
+  web.APIPaginatedGamesResponseDoc:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/web.APIGameDoc'
+        type: array
+      meta:
+        $ref: '#/definitions/web.APIPaginationMetaDoc'
+    type: object
+  web.APIPaginatedHistoryResponseDoc:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/web.APIHistoryEventDoc'
+        type: array
+      meta:
+        $ref: '#/definitions/web.APIPaginationMetaDoc'
+    type: object
+  web.APIPaginatedMatchResponseDoc:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/web.APIMatchDoc'
+        type: array
+      meta:
+        $ref: '#/definitions/web.APIPaginationMetaDoc'
+    type: object
+  web.APIPaginatedNewsResponseDoc:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/web.APINewsArticleDoc'
+        type: array
+      meta:
+        $ref: '#/definitions/web.APIPaginationMetaDoc'
+    type: object
+  web.APIPaginatedPlayerResponseDoc:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/web.APIPlayerDoc'
+        type: array
+      meta:
+        $ref: '#/definitions/web.APIPaginationMetaDoc'
+    type: object
+  web.APIPaginatedTeamResponseDoc:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/web.APITeamDoc'
+        type: array
+      meta:
+        $ref: '#/definitions/web.APIPaginationMetaDoc'
+    type: object
+  web.APIPaginationMetaDoc:
+    properties:
+      page:
+        type: integer
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  web.APIPlayerDoc:
+    properties:
+      game:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      nickname:
+        type: string
+      photo:
+        type: string
+      rating:
+        type: string
+      social:
+        additionalProperties:
+          type: string
+        type: object
+      teamId:
+        type: integer
+      teamName:
+        type: string
+    type: object
+  web.APIPlayerResponseDoc:
+    properties:
+      data:
+        $ref: '#/definitions/web.APIPlayerDoc'
+    type: object
+  web.APITeamDoc:
+    properties:
+      description:
+        type: string
+      game:
+        type: string
+      gameId:
+        type: integer
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  web.APITeamResponseDoc:
+    properties:
+      data:
+        $ref: '#/definitions/web.APITeamDoc'
+    type: object
+  web.CreateCommentRequestDoc:
+    properties:
+      authorName:
+        type: string
+      body:
+        type: string
+    type: object
+  web.CreateGameRequestDoc:
+    properties:
+      name:
+        type: string
+      slug:
+        type: string
+    type: object
+  web.CreateHistoryRequestDoc:
+    properties:
+      description:
+        type: string
+      eventYear:
+        type: string
+      title:
+        type: string
+    type: object
+  web.CreateMatchRequestDoc:
+    properties:
+      date:
+        type: string
+      event:
+        type: string
+      opponent:
+        type: string
+      score:
+        type: string
+      status:
+        type: string
+      teamId:
+        type: integer
+    type: object
+  web.CreateNewsRequestDoc:
+    properties:
+      body:
+        type: string
+      featured:
+        type: boolean
+      game:
+        type: string
+      image:
+        type: string
+      publishedAt:
+        type: string
+      summary:
+        type: string
+      title:
+        type: string
+    type: object
+  web.CreatePlayerRequestDoc:
+    properties:
+      name:
+        type: string
+      nickname:
+        type: string
+      photo:
+        type: string
+      rating:
+        type: string
+      teamId:
+        type: integer
+    type: object
+  web.CreateTeamRequestDoc:
+    properties:
+      description:
+        type: string
+      game:
+        type: string
+      name:
+        type: string
+    type: object
+  web.UpdateCommentRequestDoc:
+    properties:
+      authorName:
+        type: string
+      body:
+        type: string
+    type: object
+  web.UpdateGameRequestDoc:
+    properties:
+      name:
+        type: string
+      slug:
+        type: string
+    type: object
+  web.UpdateHistoryRequestDoc:
+    properties:
+      description:
+        type: string
+      eventYear:
+        type: string
+      title:
+        type: string
+    type: object
+  web.UpdateMatchRequestDoc:
+    properties:
+      date:
+        type: string
+      event:
+        type: string
+      opponent:
+        type: string
+      score:
+        type: string
+      status:
+        type: string
+      teamId:
+        type: integer
+    type: object
+  web.UpdateNewsRequestDoc:
+    properties:
+      body:
+        type: string
+      featured:
+        type: boolean
+      game:
+        type: string
+      image:
+        type: string
+      publishedAt:
+        type: string
+      summary:
+        type: string
+      title:
+        type: string
+    type: object
+  web.UpdatePlayerRequestDoc:
+    properties:
+      name:
+        type: string
+      nickname:
+        type: string
+      photo:
+        type: string
+      rating:
+        type: string
+      teamId:
+        type: integer
+    type: object
+  web.UpdateTeamRequestDoc:
+    properties:
+      description:
+        type: string
+      game:
+        type: string
+      name:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: REST API for games, news, comments, teams, players, matches, and history
+    events.
+  title: Apelsin eSports API
+  version: "1.0"
+paths:
+  /api/games:
+    get:
+      parameters:
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPaginatedGamesResponseDoc'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: List games
+      tags:
+      - Games
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Game payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.CreateGameRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/web.APIGameResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Create game
+      tags:
+      - Games
+  /api/games/{id}:
+    delete:
+      parameters:
+      - description: Game ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Delete game
+      tags:
+      - Games
+    get:
+      parameters:
+      - description: Game ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIGameResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: Get game
+      tags:
+      - Games
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Game ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Game payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.UpdateGameRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIGameResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Update game
+      tags:
+      - Games
+  /api/history:
+    get:
+      parameters:
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPaginatedHistoryResponseDoc'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: List history events
+      tags:
+      - History
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: History payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.CreateHistoryRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/web.APIHistoryResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Create history event
+      tags:
+      - History
+  /api/history/{id}:
+    delete:
+      parameters:
+      - description: History event ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Delete history event
+      tags:
+      - History
+    get:
+      parameters:
+      - description: History event ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIHistoryResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: Get history event
+      tags:
+      - History
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: History event ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: History payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.UpdateHistoryRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIHistoryResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Update history event
+      tags:
+      - History
+  /api/matches:
+    get:
+      parameters:
+      - description: Game slug
+        in: query
+        name: game
+        type: string
+      - description: Match status
+        enum:
+        - upcoming
+        - past
+        in: query
+        name: status
+        type: string
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPaginatedMatchResponseDoc'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: List matches
+      tags:
+      - Matches
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Match payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.CreateMatchRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/web.APIMatchResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Create match
+      tags:
+      - Matches
+  /api/matches/{id}:
+    delete:
+      parameters:
+      - description: Match ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Delete match
+      tags:
+      - Matches
+    get:
+      parameters:
+      - description: Match ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIMatchResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: Get match
+      tags:
+      - Matches
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Match ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Match payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.UpdateMatchRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIMatchResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Update match
+      tags:
+      - Matches
+  /api/news:
+    get:
+      parameters:
+      - description: Game slug
+        in: query
+        name: game
+        type: string
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPaginatedNewsResponseDoc'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: List news
+      tags:
+      - News
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: News payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.CreateNewsRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/web.APINewsResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Create news article
+      tags:
+      - News
+  /api/news/{id}:
+    delete:
+      parameters:
+      - description: News ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Delete news article
+      tags:
+      - News
+    get:
+      parameters:
+      - description: News ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APINewsResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: Get news article
+      tags:
+      - News
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: News ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: News payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.UpdateNewsRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APINewsResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Update news article
+      tags:
+      - News
+  /api/news/{id}/comments:
+    get:
+      parameters:
+      - description: News ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPaginatedCommentResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: List comments for article
+      tags:
+      - Comments
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: News ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Comment payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.CreateCommentRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/web.APICommentResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Create comment for article
+      tags:
+      - Comments
+  /api/news/{id}/comments/{commentID}:
+    delete:
+      parameters:
+      - description: News ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Comment ID
+        in: path
+        name: commentID
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Delete comment
+      tags:
+      - Comments
+    get:
+      parameters:
+      - description: News ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Comment ID
+        in: path
+        name: commentID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APICommentResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: Get comment
+      tags:
+      - Comments
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: News ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Comment ID
+        in: path
+        name: commentID
+        required: true
+        type: integer
+      - description: Comment payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.UpdateCommentRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APICommentResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Update comment
+      tags:
+      - Comments
+  /api/players:
+    get:
+      parameters:
+      - description: Game slug
+        in: query
+        name: game
+        type: string
+      - description: Team ID
+        in: query
+        name: team_id
+        type: integer
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPaginatedPlayerResponseDoc'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: List players
+      tags:
+      - Players
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Player payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.CreatePlayerRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/web.APIPlayerResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Create player
+      tags:
+      - Players
+  /api/players/{id}:
+    delete:
+      parameters:
+      - description: Player ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Delete player
+      tags:
+      - Players
+    get:
+      parameters:
+      - description: Player ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPlayerResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: Get player
+      tags:
+      - Players
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Player ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Player payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.UpdatePlayerRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPlayerResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Update player
+      tags:
+      - Players
+  /api/teams:
+    get:
+      parameters:
+      - description: Game slug
+        in: query
+        name: game
+        type: string
+      - default: 1
+        description: Page
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APIPaginatedTeamResponseDoc'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: List teams
+      tags:
+      - Teams
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Team payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.CreateTeamRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/web.APITeamResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Create team
+      tags:
+      - Teams
+  /api/teams/{id}:
+    delete:
+      parameters:
+      - description: Team ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Delete team
+      tags:
+      - Teams
+    get:
+      parameters:
+      - description: Team ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APITeamResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      summary: Get team
+      tags:
+      - Teams
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Team ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Team payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/web.UpdateTeamRequestDoc'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/web.APITeamResponseDoc'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/web.APIErrorResponseDoc'
+      security:
+      - SessionAuth: []
+      summary: Update team
+      tags:
+      - Teams
+schemes:
+- http
+- https
+securityDefinitions:
+  SessionAuth:
+    in: header
+    name: Cookie
+    type: apiKey
+swagger: "2.0"

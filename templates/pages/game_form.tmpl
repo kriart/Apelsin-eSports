@@ -1,0 +1,24 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ .CancelURL }}">← Назад</a>
+  <article class="form-card">
+    <h1>{{ .FormTitle }}</h1>
+    <form class="stack-form" method="post" action="{{ .Action }}">
+      <label class="stack-form__field">
+        <span>Название дисциплины</span>
+        <input type="text" name="name" value="{{ .Values.Name }}" required>
+        {{ with index .Errors "name" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Slug</span>
+        <input type="text" name="slug" value="{{ .Values.Slug }}" placeholder="valorant">
+        {{ with index .Errors "slug" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <div class="form-actions">
+        <button class="filters__btn filters__btn--active" type="submit">{{ .SubmitLabel }}</button>
+        <a class="filters__btn" href="{{ .CancelURL }}">Отмена</a>
+      </div>
+    </form>
+  </article>
+</section>
+{{ end }}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#0f0f0f"/>
+  <g fill="#ffc800" opacity="0.15">
+    <circle cx="120" cy="80" r="70"/>
+    <circle cx="340" cy="180" r="90"/>
+    <circle cx="620" cy="120" r="80"/>
+  </g>
+  <text x="400" y="210" text-anchor="middle" font-family="Arial Black, Arial" font-size="42" fill="#ffc800">Апельсин eSports</text>
+  <text x="400" y="250" text-anchor="middle" font-family="Arial" font-size="18" fill="#eaeaea">Новость</text>
+</svg>

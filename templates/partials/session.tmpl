@@ -1,0 +1,18 @@
+{{ define "session_block" }}
+<div class="session-box">
+  {{ if .Session.Authenticated }}
+    <div class="session-box__meta">
+      <span class="session-box__label">Вы вошли как</span>
+      <strong>{{ .Session.UserName }}</strong>
+      <span class="session-box__role">{{ .Session.Role }}</span>
+    </div>
+    <a class="session-box__action" href="{{ .LogoutURL }}">Выйти</a>
+  {{ else }}
+    <div class="session-box__meta">
+      <span class="session-box__label">Гостевая сессия</span>
+      <strong>Не авторизован</strong>
+    </div>
+    <a class="session-box__action" href="{{ .LoginURL }}">Войти</a>
+  {{ end }}
+</div>
+{{ end }}

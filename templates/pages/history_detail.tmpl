@@ -1,0 +1,22 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ withAuth "/history" .Session.Authenticated }}">← К истории</a>
+  <article class="form-card">
+    <div class="section-head">
+      <div>
+        <h1>{{ .Item.Title }}</h1>
+        <p class="page-lead">{{ .Item.Date }}</p>
+      </div>
+      {{ if isAdmin .Session }}
+        <div class="article__actions">
+          <a class="filters__btn" href="{{ .EditURL }}">Редактировать</a>
+          <form method="post" action="{{ .DeleteURL }}" class="inline-form">
+            <button class="filters__btn filters__btn--danger" type="submit">Удалить</button>
+          </form>
+        </div>
+      {{ end }}
+    </div>
+    <p>{{ .Item.Event }}</p>
+  </article>
+</section>
+{{ end }}

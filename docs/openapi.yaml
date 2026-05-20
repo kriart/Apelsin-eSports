@@ -1,0 +1,1095 @@
+openapi: 3.0.3
+info:
+  title: Apelsin eSports API
+  version: "1.0.0"
+  description: REST API for news, comments, teams, players, matches, and history events.
+servers:
+  - url: /
+tags:
+  - name: News
+    description: News articles
+  - name: Comments
+    description: Comments attached to news articles
+  - name: Teams
+    description: Teams by game
+  - name: Players
+    description: Players in organization rosters
+  - name: Matches
+    description: Upcoming and past matches
+  - name: History
+    description: History timeline events
+paths:
+  /api/news:
+    get:
+      tags: [News]
+      summary: List news
+      parameters:
+        - $ref: "#/components/parameters/GameQuery"
+        - $ref: "#/components/parameters/PageQuery"
+        - $ref: "#/components/parameters/PerPageQuery"
+      responses:
+        "200":
+          description: Paginated list of news
+          headers:
+            Link:
+              schema:
+                type: string
+              description: Pagination links
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedNewsResponse"
+    post:
+      tags: [News]
+      summary: Create news article
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNewsRequest"
+      responses:
+        "201":
+          description: News article created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/news/{id}:
+    get:
+      tags: [News]
+      summary: Get news article
+      parameters:
+        - $ref: "#/components/parameters/NewsId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: News article
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [News]
+      summary: Update news article
+      parameters:
+        - $ref: "#/components/parameters/NewsId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateNewsRequest"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Updated news article
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      tags: [News]
+      summary: Delete news article
+      parameters:
+        - $ref: "#/components/parameters/NewsId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/news/{id}/comments:
+    get:
+      tags: [Comments]
+      summary: List comments for article
+      parameters:
+        - $ref: "#/components/parameters/NewsId"
+        - $ref: "#/components/parameters/PageQuery"
+        - $ref: "#/components/parameters/PerPageQuery"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Paginated list of comments
+          headers:
+            Link:
+              schema:
+                type: string
+              description: Pagination links
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedCommentResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [Comments]
+      summary: Create comment for article
+      parameters:
+        - $ref: "#/components/parameters/NewsId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCommentRequest"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "201":
+          description: Created comment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommentResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/news/{id}/comments/{commentID}:
+    get:
+      tags: [Comments]
+      summary: Get comment
+      parameters:
+        - $ref: "#/components/parameters/NewsId"
+        - $ref: "#/components/parameters/CommentId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Comment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommentResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Comments]
+      summary: Update comment
+      parameters:
+        - $ref: "#/components/parameters/NewsId"
+        - $ref: "#/components/parameters/CommentId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCommentRequest"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Updated comment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommentResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Comments]
+      summary: Delete comment
+      parameters:
+        - $ref: "#/components/parameters/NewsId"
+        - $ref: "#/components/parameters/CommentId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/teams:
+    get:
+      tags: [Teams]
+      summary: List teams
+      parameters:
+        - $ref: "#/components/parameters/GameQuery"
+        - $ref: "#/components/parameters/PageQuery"
+        - $ref: "#/components/parameters/PerPageQuery"
+      responses:
+        "200":
+          description: Paginated teams
+          headers:
+            Link:
+              schema:
+                type: string
+              description: Pagination links
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedTeamResponse"
+    post:
+      tags: [Teams]
+      summary: Create team
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTeamRequest"
+      responses:
+        "201":
+          description: Team created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/teams/{id}:
+    get:
+      tags: [Teams]
+      summary: Get team
+      parameters:
+        - $ref: "#/components/parameters/TeamId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Teams]
+      summary: Update team
+      parameters:
+        - $ref: "#/components/parameters/TeamId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTeamRequest"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Updated team
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      tags: [Teams]
+      summary: Delete team
+      parameters:
+        - $ref: "#/components/parameters/TeamId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/players:
+    get:
+      tags: [Players]
+      summary: List players
+      parameters:
+        - $ref: "#/components/parameters/GameQuery"
+        - $ref: "#/components/parameters/TeamIdQuery"
+        - $ref: "#/components/parameters/PageQuery"
+        - $ref: "#/components/parameters/PerPageQuery"
+      responses:
+        "200":
+          description: Paginated players
+          headers:
+            Link:
+              schema:
+                type: string
+              description: Pagination links
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedPlayerResponse"
+    post:
+      tags: [Players]
+      summary: Create player
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePlayerRequest"
+      responses:
+        "201":
+          description: Player created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/players/{id}:
+    get:
+      tags: [Players]
+      summary: Get player
+      parameters:
+        - $ref: "#/components/parameters/PlayerId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Player
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Players]
+      summary: Update player
+      parameters:
+        - $ref: "#/components/parameters/PlayerId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePlayerRequest"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Updated player
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    delete:
+      tags: [Players]
+      summary: Delete player
+      parameters:
+        - $ref: "#/components/parameters/PlayerId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/matches:
+    get:
+      tags: [Matches]
+      summary: List matches
+      parameters:
+        - $ref: "#/components/parameters/GameQuery"
+        - $ref: "#/components/parameters/StatusQuery"
+        - $ref: "#/components/parameters/PageQuery"
+        - $ref: "#/components/parameters/PerPageQuery"
+      responses:
+        "200":
+          description: Paginated matches
+          headers:
+            Link:
+              schema:
+                type: string
+              description: Pagination links
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedMatchResponse"
+    post:
+      tags: [Matches]
+      summary: Create match
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMatchRequest"
+      responses:
+        "201":
+          description: Match created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatchResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /api/matches/{id}:
+    get:
+      tags: [Matches]
+      summary: Get match
+      parameters:
+        - $ref: "#/components/parameters/MatchId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Match
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatchResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Matches]
+      summary: Update match
+      parameters:
+        - $ref: "#/components/parameters/MatchId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMatchRequest"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Updated match
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatchResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Matches]
+      summary: Delete match
+      parameters:
+        - $ref: "#/components/parameters/MatchId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/history:
+    get:
+      tags: [History]
+      summary: List history events
+      parameters:
+        - $ref: "#/components/parameters/PageQuery"
+        - $ref: "#/components/parameters/PerPageQuery"
+      responses:
+        "200":
+          description: Paginated history events
+          headers:
+            Link:
+              schema:
+                type: string
+              description: Pagination links
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedHistoryResponse"
+    post:
+      tags: [History]
+      summary: Create history event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateHistoryRequest"
+      responses:
+        "201":
+          description: History event created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /api/history/{id}:
+    get:
+      tags: [History]
+      summary: Get history event
+      parameters:
+        - $ref: "#/components/parameters/HistoryId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: History event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [History]
+      summary: Update history event
+      parameters:
+        - $ref: "#/components/parameters/HistoryId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateHistoryRequest"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "200":
+          description: Updated history event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [History]
+      summary: Delete history event
+      parameters:
+        - $ref: "#/components/parameters/HistoryId"
+      responses:
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "204":
+          description: Deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    NewsId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    CommentId:
+      in: path
+      name: commentID
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    TeamId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    PlayerId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    MatchId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    HistoryId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    GameQuery:
+      in: query
+      name: game
+      schema:
+        type: string
+        enum: [all, cs2, dota2, rl]
+    StatusQuery:
+      in: query
+      name: status
+      schema:
+        type: string
+        enum: [past, upcoming]
+    TeamIdQuery:
+      in: query
+      name: team_id
+      schema:
+        type: integer
+        minimum: 1
+    PageQuery:
+      in: query
+      name: page
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PerPageQuery:
+      in: query
+      name: per_page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+        default: 10
+  responses:
+    BadRequest:
+      description: Validation or parsing error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Conflict:
+      description: Conflict with existing resource
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+  schemas:
+    NewsArticle:
+      type: object
+      required: [id, title, date, game, content, body, image, featured]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        date:
+          type: string
+          format: date
+        game:
+          type: string
+          enum: [cs2, dota2, rl]
+        content:
+          type: string
+        body:
+          type: string
+        image:
+          type: string
+        featured:
+          type: boolean
+    Comment:
+      type: object
+      required: [id, newsArticleId, authorName, body, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        newsArticleId:
+          type: integer
+        authorName:
+          type: string
+        body:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    Team:
+      type: object
+      required: [id, gameId, game, name, description]
+      properties:
+        id:
+          type: integer
+        gameId:
+          type: integer
+        game:
+          type: string
+          enum: [cs2, dota2, rl]
+        name:
+          type: string
+        description:
+          type: string
+    Player:
+      type: object
+      required: [id, teamId, teamName, name, nickname, game, photo, social]
+      properties:
+        id:
+          type: integer
+        teamId:
+          type: integer
+        teamName:
+          type: string
+        name:
+          type: string
+        nickname:
+          type: string
+        game:
+          type: string
+          enum: [cs2, dota2, rl]
+        rating:
+          oneOf:
+            - type: string
+            - type: integer
+            - type: number
+        photo:
+          type: string
+        social:
+          type: object
+          additionalProperties:
+            type: string
+    MatchPlayer:
+      type: object
+      required: [nickname]
+      properties:
+        nickname:
+          type: string
+        kills:
+          oneOf:
+            - type: string
+            - type: integer
+            - type: number
+        deaths:
+          oneOf:
+            - type: string
+            - type: integer
+            - type: number
+        assists:
+          oneOf:
+            - type: string
+            - type: integer
+            - type: number
+    MatchTeam:
+      type: object
+      required: [name, players]
+      properties:
+        name:
+          type: string
+        players:
+          type: array
+          items:
+            $ref: "#/components/schemas/MatchPlayer"
+    Match:
+      type: object
+      required: [id, teamId, game, opponent, date, event, status, score, teams]
+      properties:
+        id:
+          type: integer
+        teamId:
+          type: integer
+        game:
+          type: string
+          enum: [cs2, dota2, rl]
+        opponent:
+          type: string
+        date:
+          type: string
+        event:
+          type: string
+        status:
+          type: string
+          enum: [past, upcoming]
+        score:
+          type: string
+        teams:
+          type: array
+          items:
+            $ref: "#/components/schemas/MatchTeam"
+    HistoryEvent:
+      type: object
+      required: [id, title, date, event]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        date:
+          type: string
+        event:
+          type: string
+    CreateNewsRequest:
+      type: object
+      required: [title, game, summary, body, publishedAt]
+      properties:
+        title:
+          type: string
+        game:
+          type: string
+          enum: [cs2, dota2, rl]
+        summary:
+          type: string
+        body:
+          type: string
+        image:
+          type: string
+        featured:
+          type: boolean
+        publishedAt:
+          type: string
+          format: date
+    UpdateNewsRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        game:
+          type: string
+          enum: [cs2, dota2, rl]
+        summary:
+          type: string
+        body:
+          type: string
+        image:
+          type: string
+        featured:
+          type: boolean
+        publishedAt:
+          type: string
+          format: date
+    CreateCommentRequest:
+      type: object
+      required: [authorName, body]
+      properties:
+        authorName:
+          type: string
+        body:
+          type: string
+    UpdateCommentRequest:
+      type: object
+      properties:
+        authorName:
+          type: string
+        body:
+          type: string
+    CreateTeamRequest:
+      type: object
+      required: [game, name, description]
+      properties:
+        game:
+          type: string
+          enum: [cs2, dota2, rl]
+        name:
+          type: string
+        description:
+          type: string
+    UpdateTeamRequest:
+      type: object
+      properties:
+        game:
+          type: string
+          enum: [cs2, dota2, rl]
+        name:
+          type: string
+        description:
+          type: string
+    CreatePlayerRequest:
+      type: object
+      required: [teamId, name, nickname]
+      properties:
+        teamId:
+          type: integer
+        name:
+          type: string
+        nickname:
+          type: string
+        rating:
+          type: string
+        photo:
+          type: string
+    UpdatePlayerRequest:
+      type: object
+      properties:
+        teamId:
+          type: integer
+        name:
+          type: string
+        nickname:
+          type: string
+        rating:
+          type: string
+        photo:
+          type: string
+    CreateMatchRequest:
+      type: object
+      required: [teamId, opponent, event, date, status]
+      properties:
+        teamId:
+          type: integer
+        opponent:
+          type: string
+        event:
+          type: string
+        date:
+          type: string
+          example: "2026-04-11 18:30"
+        status:
+          type: string
+          enum: [past, upcoming]
+        score:
+          type: string
+    UpdateMatchRequest:
+      type: object
+      properties:
+        teamId:
+          type: integer
+        opponent:
+          type: string
+        event:
+          type: string
+        date:
+          type: string
+          example: "2026-04-11 18:30"
+        status:
+          type: string
+          enum: [past, upcoming]
+        score:
+          type: string
+    CreateHistoryRequest:
+      type: object
+      required: [title, description, eventYear]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        eventYear:
+          type: string
+          example: "2026"
+    UpdateHistoryRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        eventYear:
+          type: string
+          example: "2026"
+    PaginationMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+        perPage:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer
+    NewsResponse:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/NewsArticle"
+    CommentResponse:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/Comment"
+    TeamResponse:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/Team"
+    PlayerResponse:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/Player"
+    MatchResponse:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/Match"
+    HistoryResponse:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/HistoryEvent"
+    PaginatedNewsResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/NewsArticle"
+        meta:
+          $ref: "#/components/schemas/PaginationMeta"
+    PaginatedCommentResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Comment"
+        meta:
+          $ref: "#/components/schemas/PaginationMeta"
+    PaginatedTeamResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Team"
+        meta:
+          $ref: "#/components/schemas/PaginationMeta"
+    PaginatedPlayerResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Player"
+        meta:
+          $ref: "#/components/schemas/PaginationMeta"
+    PaginatedMatchResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Match"
+        meta:
+          $ref: "#/components/schemas/PaginationMeta"
+    PaginatedHistoryResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/HistoryEvent"
+        meta:
+          $ref: "#/components/schemas/PaginationMeta"
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            fields:
+              type: object
+              additionalProperties:
+                type: string

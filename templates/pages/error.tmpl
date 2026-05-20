@@ -1,0 +1,10 @@
+{{ define "content" }}
+<section class="container">
+  <article class="form-card">
+    <p class="page-lead">HTTP {{ .StatusCode }}</p>
+    <h1>{{ .Heading }}</h1>
+    <p>{{ .Message }}</p>
+    <a class="filters__btn filters__btn--active" href="{{ withAuth "/" .Session.Authenticated }}">На главную</a>
+  </article>
+</section>
+{{ end }}

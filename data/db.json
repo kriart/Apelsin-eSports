@@ -1,0 +1,229 @@
+{
+  "news": [
+    {
+      "id": 101,
+      "title": "Победа в мм CS2",
+      "date": "2025-09-14",
+      "game": "cs2",
+      "content": "Команда Апельсин eSports одержала уверенную победу в ммчике со счётом 12:9",
+      "body": "Команда Апельсин eSports одержала уверенную победу в примьер режиме протиф рандомов.\n\nВ матче особенно выделился Desn1ch с KDA -15 (0/21/0).",
+      "image": "news_placeholder.svg",
+      "featured": true
+    },
+    {
+      "id": 102,
+      "title": "Rocket League: выход в полуфинал",
+      "date": "2025-10-10",
+      "game": "rl",
+      "content": "Rocket League состав прошёл в стадию полуфинала, одержав три победы в группе.",
+      "body": "Состав по Rocket League уверенно выйграл 3 матча подряд и прошёл в полуфинал машинобола 3 на 3.\n\nКлючевым моментом стала серия против TurboFly, где команда показала невероятный скилл.",
+      "image": "news_placeholder.svg",
+      "featured": true
+    },
+    {
+      "id": 103,
+      "title": "Dota 2: усиление состава",
+      "date": "2025-08-25",
+      "game": "dota2",
+      "content": "В Dota 2 состав вошёл новый оффлейнер — Витян 'Pedro'. Команда готова к осеннему сезону.",
+      "body": "Мы рады объявить о подписании Витяна 'Pedro' на позицию оффлейнера.\n\nС ним команда усиливает макроигру и пул героев на сложной линии.",
+      "image": "news_placeholder.svg",
+      "featured": true
+    },
+    {
+      "id": 104,
+      "title": "Анонс летнего буткемпа Dota 2",
+      "date": "2025-09-02",
+      "game": "dota2",
+      "content": "Dota2 состав отправится на двухнедельный буткемп в сочи.",
+      "body": "Перед важными квалификациями команда проведёт двухнедельный буткемп: оттачиваем комбинацию:'Я прыгаю - ты хукаешь', усиливаем работу над фармом крипов.",
+      "image": "news_placeholder.svg",
+      "featured": false
+    }
+  ],
+  "players": [
+    {
+      "name": "Денис Белевич",
+      "nickname": "Desn1ch",
+      "game": "cs2",
+      "rating": "15ммр",
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Никита Змиявец",
+      "nickname": "Kyalla",
+      "game": "cs2",
+      "rating": "6ммр",
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Вовчик",
+      "nickname": "VRJ",
+      "game": "cs2",
+      "rating": "43ммр",
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Константин Красноперов",
+      "nickname": "Манюня",
+      "game": "cs2",
+      "rating": "сильвер1",
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Вадим Вахнюк",
+      "nickname": "emotional unstable weak player",
+      "game": "cs2",
+      "rating": "22ммр",
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Артем Киш",
+      "nickname": "Поплачь, б",
+      "game": "dota2",
+      "rating": 3998,
+      "photo": "Luckyky.png",
+      "social": {
+        "vk" : "https://vk.com/ksiart"
+      }
+    },
+    {
+      "name": "Никита Киш",
+      "nickname": "nicketash",
+      "game": "dota2",
+      "rating": 5400,
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Кирилл Барбир",
+      "nickname": "2perfection",
+      "game": "dota2",
+      "rating": 5300,
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Михаил Барбир",
+      "nickname": "peener sniper",
+      "game": "dota2",
+      "rating": 2300,
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Витян",
+      "nickname": "pedro",
+      "game": "dota2",
+      "rating": 5400,
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Артем Киш",
+      "nickname": "LUCKYKYKY",
+      "game": "rl",
+      "rating": "plat1",
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Никита Киш",
+      "nickname": "NIKETASH",
+      "game": "rl",
+      "rating": "diamond2",
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    },
+    {
+      "name": "Виктор Петросян",
+      "nickname": "not.young.bee",
+      "game": "rl",
+      "rating": "diamond3",
+      "photo": "player_placeholder.svg",
+      "social": {
+      }
+    }
+  ],
+  "matches": [
+  {
+    "id": 201,
+    "game": "cs2",
+    "opponent": "Frag Club",
+    "date": "2025-09-27 20:00",
+    "event": "CS2 ммчик",
+    "status": "past",
+    "score": "12:9",
+    "teams": [
+      {
+        "name": "Апельсин eSports",
+        "players": [
+          { "nickname": "Desn1ch", "kills": 25, "deaths": 18, "assists": 3 },
+          { "nickname": "Kyalla", "kills": 18, "deaths": 20, "assists": 5 },
+          { "nickname": "VRJ", "kills": 22, "deaths": 16, "assists": 7 },
+          { "nickname": "Манюня", "kills": 9,  "deaths": 21, "assists": 4 },
+          { "nickname": "emotional unstable weak player", "kills": 11, "deaths": 19, "assists": 6 }
+        ]
+      },
+      {
+        "name": "Frag Club",
+        "players": [
+          { "nickname": "Ex0", "kills": 165275275212127427527522124242424249, "deaths": 22, "assists": 2 },
+          { "nickname": "Sh4d0w", "kills": 16, "deaths": 23, "assists": 165275275212127427527522124242424249165275275212127427527522124242424249 },
+          { "nickname": "KirA", "kills": 20, "deaths": 165275275212127427527522124242424249165275275212127427527522124242424249165275275212127427527522124242424249, "assists": 6 },
+          { "nickname": "Toms", "kills": 12, "deaths": 21, "assists": 5 },
+          { "nickname": "nq", "kills": 10, "deaths": 18, "assists": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "game": "cs2",
+    "opponent": "Team Pomidor",
+    "date": "2025-10-05 18:00",
+    "event": "CS2 ммчик",
+    "status": "upcoming"
+  },
+  {
+    "id": 102,
+    "game": "dota2",
+    "opponent": "рандомы",
+    "date": "2025-10-11 21:00",
+    "event": "Dota 2 battle cup",
+    "status": "upcoming"
+  },
+  {
+    "id": 103,
+    "game": "rl",
+    "opponent": "BigBalls",
+    "date": "2025-10-10 23:00",
+    "event": "Машинобол 3 на 3",
+    "status": "upcoming"
+  }
+]
+,
+  "history": [
+    { "date": "2021", "event": "Создание команды Апельсин eSports." },
+    { "date": "2021", "event": "Участие в первом локальном турнире по Dota 2." },
+    { "date": "2024", "event": "Лютый винстрик в Dota 2." },
+    { "date": "2025", "event": "Открытие подразделения Rocket League." }
+  ],
+  "feedback": []
+}

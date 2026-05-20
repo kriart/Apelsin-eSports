@@ -1,0 +1,47 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ .CancelURL }}">← Назад</a>
+  <article class="form-card">
+    <h1>{{ .FormTitle }}</h1>
+    <form class="stack-form" method="post" action="{{ .Action }}" enctype="multipart/form-data">
+      <label class="stack-form__field">
+        <span>Команда</span>
+        <select name="teamId" required>
+          <option value="">Выберите команду</option>
+          {{ range .Teams }}
+            <option value="{{ .ID }}" {{ if eq $.Values.TeamID .ID }}selected{{ end }}>{{ .Name }} ({{ formatGame .Game }})</option>
+          {{ end }}
+        </select>
+        {{ with index .Errors "teamId" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Полное имя</span>
+        <input type="text" name="name" value="{{ .Values.Name }}" required>
+        {{ with index .Errors "name" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Никнейм</span>
+        <input type="text" name="nickname" value="{{ .Values.Nickname }}" required>
+        {{ with index .Errors "nickname" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Рейтинг</span>
+        <input type="text" name="rating" value="{{ .Values.Rating }}">
+      </label>
+      <label class="stack-form__field">
+        <span>Файл фото</span>
+        <input type="file" name="photoFile" accept="image/*">
+        {{ if .Values.Photo }}<small>Текущее фото: {{ .Values.Photo }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Или ссылка/имя фото</span>
+        <input type="text" name="photo" value="{{ .Values.Photo }}" placeholder="https://... или player_cs2_desn1ch.jpg">
+      </label>
+      <div class="form-actions">
+        <button class="filters__btn filters__btn--active" type="submit">{{ .SubmitLabel }}</button>
+        <a class="filters__btn" href="{{ .CancelURL }}">Отмена</a>
+      </div>
+    </form>
+  </article>
+</section>
+{{ end }}

@@ -1,0 +1,19 @@
+{{ define "top_menu" }}
+<nav class="site-header__nav" id="topnav">
+  <a href="{{ withAuth "/" .Session.Authenticated }}" class="site-header__link {{ if eq .Page "home" }}site-header__link--active{{ end }}">Главная</a>
+  <a href="{{ withAuth "/news" .Session.Authenticated }}" class="site-header__link {{ if eq .Page "news" }}site-header__link--active{{ end }}">Новости</a>
+  <a href="{{ withAuth "/rosters" .Session.Authenticated }}" class="site-header__link {{ if eq .Page "rosters" }}site-header__link--active{{ end }}">Составы</a>
+  <a href="{{ withAuth "/history" .Session.Authenticated }}" class="site-header__link {{ if eq .Page "history" }}site-header__link--active{{ end }}">История</a>
+  <a href="{{ withAuth "/contacts" .Session.Authenticated }}" class="site-header__link {{ if eq .Page "contacts" }}site-header__link--active{{ end }}">Контакты</a>
+</nav>
+{{ end }}
+
+{{ define "drawer_menu" }}
+<nav class="nav-drawer__nav">
+  <a href="{{ withAuth "/" .Session.Authenticated }}" class="nav-drawer__link {{ if eq .Page "home" }}nav-drawer__link--active{{ end }}">Главная</a>
+  <a href="{{ withAuth "/news" .Session.Authenticated }}" class="nav-drawer__link {{ if eq .Page "news" }}nav-drawer__link--active{{ end }}">Новости</a>
+  <a href="{{ withAuth "/rosters" .Session.Authenticated }}" class="nav-drawer__link {{ if eq .Page "rosters" }}nav-drawer__link--active{{ end }}">Составы</a>
+  <a href="{{ withAuth "/history" .Session.Authenticated }}" class="nav-drawer__link {{ if eq .Page "history" }}nav-drawer__link--active{{ end }}">История</a>
+  <a href="{{ withAuth "/contacts" .Session.Authenticated }}" class="nav-drawer__link {{ if eq .Page "contacts" }}nav-drawer__link--active{{ end }}">Контакты</a>
+</nav>
+{{ end }}

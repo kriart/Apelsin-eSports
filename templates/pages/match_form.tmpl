@@ -1,0 +1,51 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ .CancelURL }}">← Назад</a>
+  <article class="form-card">
+    <h1>{{ .FormTitle }}</h1>
+    <form class="stack-form" method="post" action="{{ .Action }}">
+      <label class="stack-form__field">
+        <span>Команда</span>
+        <select name="teamId" required>
+          <option value="">Выберите команду</option>
+          {{ range .Teams }}
+            <option value="{{ .ID }}" {{ if eq $.Values.TeamID .ID }}selected{{ end }}>{{ .Name }} ({{ formatGame .Game }})</option>
+          {{ end }}
+        </select>
+        {{ with index .Errors "teamId" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Соперник</span>
+        <input type="text" name="opponent" value="{{ .Values.Opponent }}" required>
+        {{ with index .Errors "opponent" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Турнир</span>
+        <input type="text" name="event" value="{{ .Values.Event }}" required>
+        {{ with index .Errors "event" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Дата и время</span>
+        <input type="text" name="date" value="{{ .Values.Date }}" placeholder="2026-04-11 18:30" required>
+        {{ with index .Errors "date" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Статус</span>
+        <select name="status" required>
+          <option value="upcoming" {{ if eq .Values.Status "upcoming" }}selected{{ end }}>upcoming</option>
+          <option value="past" {{ if eq .Values.Status "past" }}selected{{ end }}>past</option>
+        </select>
+        {{ with index .Errors "status" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+      <label class="stack-form__field">
+        <span>Счёт</span>
+        <input type="text" name="score" value="{{ .Values.Score }}" placeholder="2:1">
+      </label>
+      <div class="form-actions">
+        <button class="filters__btn filters__btn--active" type="submit">{{ .SubmitLabel }}</button>
+        <a class="filters__btn" href="{{ .CancelURL }}">Отмена</a>
+      </div>
+    </form>
+  </article>
+</section>
+{{ end }}

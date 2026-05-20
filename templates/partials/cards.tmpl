@@ -1,0 +1,50 @@
+{{ define "news_card" }}
+<article class="news__card">
+  <small class="news__meta">
+    {{ .Date }} <span class="news__tag">{{ formatGame .Game }}</span>
+  </small>
+  <h4><a href="{{ .URL }}">{{ .Title }}</a></h4>
+  <p>{{ truncate .Content 200 }}</p>
+</article>
+{{ end }}
+
+{{ define "player_card" }}
+<article class="roster__player-card">
+  <img src="{{ playerPhoto .Photo }}" alt="{{ if .Nickname }}{{ .Nickname }}{{ else }}Игрок{{ end }}">
+  <h4>
+    {{ if .Nickname }}{{ .Nickname }}{{ else }}—{{ end }}
+    {{ if .Name }}<span>({{ .Name }})</span>{{ end }}
+  </h4>
+  <p>Рейтинг: {{ formatValue .Rating }}</p>
+  {{ if .Social }}
+    <p>
+      {{ range $key, $value := .Social }}
+        <a href="{{ $value }}" target="_blank" rel="noopener">{{ socialLabel $key }}</a>
+      {{ end }}
+    </p>
+  {{ else }}
+    <p>Соцсети пока не указаны.</p>
+  {{ end }}
+</article>
+{{ end }}
+
+{{ define "match_table" }}
+<div>
+  <h4 class="match__team-title">{{ .Name }}</h4>
+  <table class="match__table">
+    <thead>
+      <tr><th>Игрок</th><th>K</th><th>D</th><th>A</th></tr>
+    </thead>
+    <tbody>
+      {{ range .Players }}
+        <tr>
+          <td>{{ .Nickname }}</td>
+          <td>{{ formatValue .Kills }}</td>
+          <td>{{ formatValue .Deaths }}</td>
+          <td>{{ formatValue .Assists }}</td>
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+{{ end }}

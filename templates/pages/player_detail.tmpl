@@ -1,0 +1,36 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ withAuth "/players" .Session.Authenticated }}">← К списку игроков</a>
+  <article class="form-card">
+    <div class="section-head">
+      <div>
+        <h1>{{ .Item.Nickname }}</h1>
+        <p class="page-lead">{{ .Item.Name }} · {{ formatGame .Item.Game }} · {{ .Item.TeamName }}</p>
+      </div>
+      {{ if isAdmin .Session }}
+        <div class="article__actions">
+          <a class="filters__btn" href="{{ .EditURL }}">Редактировать</a>
+          <form method="post" action="{{ .DeleteURL }}" class="inline-form">
+            <button class="filters__btn filters__btn--danger" type="submit">Удалить</button>
+          </form>
+        </div>
+      {{ end }}
+    </div>
+    <div class="detail-split">
+      <img class="detail-split__avatar" src="{{ playerPhoto .Item.Photo }}" alt="{{ .Item.Nickname }}">
+      <div class="detail-list">
+        <div><strong>Рейтинг:</strong> {{ formatValue .Item.Rating }}</div>
+        <div><strong>Команда:</strong> {{ .Item.TeamName }}</div>
+        <div><strong>Дисциплина:</strong> {{ formatGame .Item.Game }}</div>
+        {{ if .Item.Social }}
+          <div><strong>Соцсети:</strong>
+            {{ range $key, $value := .Item.Social }}
+              <a href="{{ $value }}" target="_blank" rel="noopener">{{ socialLabel $key }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </article>
+</section>
+{{ end }}

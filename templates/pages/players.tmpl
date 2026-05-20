@@ -1,0 +1,47 @@
+{{ define "content" }}
+<section class="container">
+  <div class="section-head">
+    <div>
+      <h2>Игроки</h2>
+      <p class="page-lead">Ростер организации с привязкой к конкретным командам.</p>
+    </div>
+    <div class="article__actions article__actions--stack">
+      <div class="filters">
+        <a class="filters__btn {{ if eq .Game "all" }}filters__btn--active{{ end }}" href="{{ withAuth "/players" .Session.Authenticated }}">Все</a>
+        {{ range .Games }}
+          <a class="filters__btn {{ if eq $.Game .Slug }}filters__btn--active{{ end }}" href="{{ withAuthQuery "/players" "game" .Slug $.Session.Authenticated }}">{{ .Name }}</a>
+        {{ end }}
+      </div>
+      {{ if isAdmin .Session }}
+        <div class="filters article__admin-actions">
+          <a class="filters__btn" href="{{ .CreateURL }}">Добавить игрока</a>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="entity-grid">
+    {{ range .Items }}
+      <article class="entity-card">
+        <div class="entity-card__media">
+          <img class="entity-card__avatar" src="{{ playerPhoto .Photo }}" alt="{{ .Nickname }}">
+        </div>
+        <div class="entity-card__meta">{{ formatGame .Game }} · {{ .TeamName }}</div>
+        <h3><a href="{{ withAuth (printf "/players/%d" .ID) $.Session.Authenticated }}">{{ .Nickname }}</a></h3>
+        <p>{{ .Name }}</p>
+        <p>Рейтинг: {{ formatValue .Rating }}</p>
+        {{ if isAdmin $.Session }}
+          <div class="entity-card__actions">
+            <a class="filters__btn" href="{{ withAuth (printf "/players/%d/edit" .ID) $.Session.Authenticated }}">Редактировать</a>
+            <form method="post" action="{{ withAuth (printf "/players/%d/delete" .ID) $.Session.Authenticated }}" class="inline-form">
+              <button class="filters__btn filters__btn--danger" type="submit">Удалить</button>
+            </form>
+          </div>
+        {{ end }}
+      </article>
+    {{ else }}
+      <p>Игроки пока не добавлены.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

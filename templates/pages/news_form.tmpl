@@ -1,0 +1,64 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ .CancelURL }}">← Назад</a>
+  <article class="form-card">
+    <h1>{{ .FormTitle }}</h1>
+    <form class="stack-form" method="post" action="{{ .Action }}" enctype="multipart/form-data">
+      <label class="stack-form__field">
+        <span>Заголовок</span>
+        <input type="text" name="title" value="{{ .Values.Title }}" required>
+        {{ with index .Errors "title" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+
+      <label class="stack-form__field">
+        <span>Дисциплина</span>
+        <select name="game" required>
+          {{ range .Games }}
+            <option value="{{ .Slug }}" {{ if eq $.Values.Game .Slug }}selected{{ end }}>{{ .Name }}</option>
+          {{ end }}
+        </select>
+        {{ with index .Errors "game" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+
+      <label class="stack-form__field">
+        <span>Краткое описание</span>
+        <textarea name="summary" rows="4" required>{{ .Values.Summary }}</textarea>
+        {{ with index .Errors "summary" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+
+      <label class="stack-form__field">
+        <span>Текст новости</span>
+        <textarea name="body" rows="10" required>{{ .Values.Body }}</textarea>
+        {{ with index .Errors "body" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+
+      <label class="stack-form__field">
+        <span>Файл изображения</span>
+        <input type="file" name="imageFile" accept="image/*">
+        {{ if .Values.Image }}<small>Текущее изображение: {{ .Values.Image }}</small>{{ end }}
+      </label>
+
+      <label class="stack-form__field">
+        <span>Или ссылка/имя изображения</span>
+        <input type="text" name="image" value="{{ .Values.Image }}" placeholder="https://... или news_cs2_playoffs.jpg">
+      </label>
+
+      <label class="stack-form__field">
+        <span>Дата публикации</span>
+        <input type="date" name="publishedAt" value="{{ .Values.PublishedAt }}" required>
+        {{ with index .Errors "publishedAt" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+
+      <label class="stack-form__checkbox">
+        <input type="checkbox" name="featured" {{ if .Values.Featured }}checked{{ end }}>
+        <span>Показывать в важных новостях</span>
+      </label>
+
+      <div class="form-actions">
+        <button class="filters__btn filters__btn--active" type="submit">{{ .SubmitLabel }}</button>
+        <a class="filters__btn" href="{{ .CancelURL }}">Отмена</a>
+      </div>
+    </form>
+  </article>
+</section>
+{{ end }}

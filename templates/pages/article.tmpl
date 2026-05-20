@@ -1,0 +1,226 @@
+{{ define "content" }}
+<section class="container" id="news-article">
+  <article class="article">
+    <a class="back-link" href="{{ withAuth "/news" .Session.Authenticated }}">← Ко всем новостям</a>
+    <div class="section-head">
+      <div>
+        <h1>{{ .Article.Title }}</h1>
+        <div class="article__meta">{{ .Article.Date }} — {{ formatGame .Article.Game }}</div>
+      </div>
+      {{ if isAdmin .Session }}
+        <div class="article__actions">
+          <a class="filters__btn" href="{{ .EditURL }}">Редактировать</a>
+          <form method="post" action="{{ .DeleteURL }}" class="inline-form">
+            <button class="filters__btn filters__btn--danger" type="submit">Удалить</button>
+          </form>
+        </div>
+      {{ end }}
+    </div>
+    <img class="article__image" alt="{{ .Article.Title }}" src="{{ articleImage .Article.Image }}">
+    <div class="article__body">
+      {{ range paragraphs .Article.Body }}
+        <p>{{ . }}</p>
+      {{ else }}
+        <p>{{ .Article.Content }}</p>
+      {{ end }}
+    </div>
+  </article>
+
+  <section
+    class="comments"
+    data-comments-root
+    data-comments-url="{{ .CommentEventsURL }}"
+    data-initial-toast="{{ .Success }}"
+    data-article-id="{{ .Article.ID }}"
+    data-authenticated="{{ if .Session.Authenticated }}1{{ else }}0{{ end }}"
+    data-admin="{{ if isAdmin .Session }}1{{ else }}0{{ end }}">
+    <div class="section-head">
+      <h2 class="comments__title">Комментарии</h2>
+      {{ if .Session.Authenticated }}
+        <a class="filters__btn" href="{{ .AddCommentURL }}">Добавить комментарий</a>
+      {{ else }}
+        <a class="filters__btn" href="{{ .LoginURL }}">Войти чтобы комментировать</a>
+      {{ end }}
+    </div>
+    <div class="comments__list" data-comments-list>
+      {{ range .Comments }}
+        <article class="comment" id="comment-{{ .ID }}">
+          <div class="comment__header">
+            <strong class="comment__author">{{ .AuthorName }}</strong>
+            <span class="comment__date">{{ commentDate .CreatedAt }}</span>
+          </div>
+          <p class="comment__text">{{ .Body }}</p>
+          {{ if isAdmin $.Session }}
+            <div class="comment__actions">
+              <a class="comment__btn" href="{{ withAuth (printf "/news/%d/comments/%d/edit" $.Article.ID .ID) $.Session.Authenticated }}">Редактировать</a>
+              <form method="post" action="{{ withAuth (printf "/news/%d/comments/%d/delete" $.Article.ID .ID) $.Session.Authenticated }}" class="inline-form">
+                <button class="comment__btn comment__delete" type="submit">Удалить</button>
+              </form>
+            </div>
+          {{ end }}
+        </article>
+      {{ else }}
+        <p data-comments-empty>Пока нет комментариев. Добавьте первый.</p>
+      {{ end }}
+    </div>
+  </section>
+</section>
+
+<script>
+(() => {
+  const root = document.querySelector('[data-comments-root]')
+  if (!root) return
+  const commentsList = root.querySelector('[data-comments-list]')
+  const articleID = root.dataset.articleId
+  const authenticated = root.dataset.authenticated === '1'
+  const admin = root.dataset.admin === '1'
+
+  const ensureToastStack = () => {
+    let stack = document.querySelector('[data-toast-stack]')
+    if (!stack) {
+      stack = document.createElement('div')
+      stack.className = 'toast-stack'
+      stack.setAttribute('data-toast-stack', '')
+      document.body.appendChild(stack)
+    }
+    return stack
+  }
+
+  const showToast = message => {
+    const stack = ensureToastStack()
+    const toast = document.createElement('section')
+    toast.className = 'toast toast--success'
+    toast.innerHTML = `
+      <div class="toast__body">
+        <strong class="toast__title">Комментарии обновились</strong>
+        <p class="toast__text"></p>
+      </div>
+      <div class="toast__actions">
+        <button class="toast__close" type="button" aria-label="Закрыть" data-toast-close>&times;</button>
+      </div>
+    `
+    toast.querySelector('.toast__text').textContent = message || 'Появились новые изменения в комментариях.'
+    const close = () => toast.remove()
+    const timerId = window.setTimeout(close, 5000)
+    toast.querySelector('[data-toast-close]').addEventListener('click', () => {
+      window.clearTimeout(timerId)
+      close()
+    })
+    stack.prepend(toast)
+  }
+
+  const authURL = path => path
+
+  const formatCommentDate = value => {
+    const parsed = new Date(value)
+    if (Number.isNaN(parsed.getTime())) return value
+    return parsed.toLocaleString('ru-RU', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+  }
+
+  const renderComment = comment => {
+    const article = document.createElement('article')
+    article.className = 'comment'
+    article.id = `comment-${comment.id}`
+
+    const header = document.createElement('div')
+    header.className = 'comment__header'
+
+    const author = document.createElement('strong')
+    author.className = 'comment__author'
+    author.textContent = comment.authorName
+
+    const date = document.createElement('span')
+    date.className = 'comment__date'
+    date.textContent = formatCommentDate(comment.createdAt)
+
+    header.append(author, date)
+    article.appendChild(header)
+
+    const body = document.createElement('p')
+    body.className = 'comment__text'
+    body.textContent = comment.body
+    article.appendChild(body)
+
+    if (admin) {
+      const actions = document.createElement('div')
+      actions.className = 'comment__actions'
+
+      const edit = document.createElement('a')
+      edit.className = 'comment__btn'
+      edit.href = authURL(`/news/${articleID}/comments/${comment.id}/edit`)
+      edit.textContent = 'Редактировать'
+
+      const form = document.createElement('form')
+      form.method = 'post'
+      form.action = authURL(`/news/${articleID}/comments/${comment.id}/delete`)
+      form.className = 'inline-form'
+
+      const remove = document.createElement('button')
+      remove.type = 'submit'
+      remove.className = 'comment__btn comment__delete'
+      remove.textContent = 'Удалить'
+      form.appendChild(remove)
+
+      actions.append(edit, form)
+      article.appendChild(actions)
+    }
+
+    return article
+  }
+
+  const renderEmptyState = () => {
+    const empty = document.createElement('p')
+    empty.setAttribute('data-comments-empty', '')
+    empty.textContent = authenticated
+      ? 'Пока нет комментариев. Добавьте первый.'
+      : 'Пока нет комментариев.'
+    return empty
+  }
+
+  const refreshComments = async () => {
+    if (!commentsList || !articleID) return
+    const response = await fetch(`/api/news/${articleID}/comments?per_page=200`, {
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+    if (!response.ok) {
+      throw new Error(`comments refresh failed: ${response.status}`)
+    }
+    const payload = await response.json()
+    const items = Array.isArray(payload?.data) ? payload.data : []
+
+    commentsList.replaceChildren()
+    if (!items.length) {
+      commentsList.appendChild(renderEmptyState())
+      return
+    }
+
+    items.forEach(comment => {
+      commentsList.appendChild(renderComment(comment))
+    })
+  }
+
+  if (root.dataset.initialToast) {
+    showToast(root.dataset.initialToast)
+  }
+
+  if (!window.EventSource) return
+
+  const source = new EventSource(root.dataset.commentsUrl)
+  source.addEventListener('comment', async event => {
+    try {
+      const payload = JSON.parse(event.data)
+      await refreshComments()
+      showToast(payload.message)
+    } catch (_) {}
+  })
+})()
+</script>
+{{ end }}

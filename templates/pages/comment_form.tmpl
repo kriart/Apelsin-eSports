@@ -1,0 +1,27 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ .CancelURL }}">← К новости</a>
+  <article class="form-card">
+    <h1>{{ .FormTitle }}</h1>
+    <p class="page-lead">Новость: {{ .Article.Title }}</p>
+    <form class="stack-form" method="post" action="{{ .Action }}">
+      <label class="stack-form__field">
+        <span>Автор</span>
+        <input type="text" name="authorName" value="{{ .Values.AuthorName }}" required>
+        {{ with index .Errors "authorName" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+
+      <label class="stack-form__field">
+        <span>Комментарий</span>
+        <textarea name="body" rows="8" required>{{ .Values.Body }}</textarea>
+        {{ with index .Errors "body" }}<small class="field-error">{{ . }}</small>{{ end }}
+      </label>
+
+      <div class="form-actions">
+        <button class="filters__btn filters__btn--active" type="submit">{{ .SubmitLabel }}</button>
+        <a class="filters__btn" href="{{ .CancelURL }}">Отмена</a>
+      </div>
+    </form>
+  </article>
+</section>
+{{ end }}

@@ -1,0 +1,34 @@
+{{ define "content" }}
+<section class="container">
+  <div class="section-head">
+    <div>
+      <h2>Дисциплины</h2>
+      <p class="page-lead">Справочник игр, по которым ведутся новости, составы и матчи.</p>
+    </div>
+    <div class="article__actions">
+      {{ if isAdmin .Session }}
+        <a class="filters__btn" href="{{ .CreateURL }}">Добавить дисциплину</a>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="entity-grid">
+    {{ range .Items }}
+      <article class="entity-card">
+        <div class="entity-card__meta">{{ .Slug }}</div>
+        <h3><a href="{{ withAuth (printf "/games/%d" .ID) $.Session.Authenticated }}">{{ .Name }}</a></h3>
+        {{ if isAdmin $.Session }}
+          <div class="entity-card__actions">
+            <a class="filters__btn" href="{{ withAuth (printf "/games/%d/edit" .ID) $.Session.Authenticated }}">Редактировать</a>
+            <form method="post" action="{{ withAuth (printf "/games/%d/delete" .ID) $.Session.Authenticated }}" class="inline-form">
+              <button class="filters__btn filters__btn--danger" type="submit">Удалить</button>
+            </form>
+          </div>
+        {{ end }}
+      </article>
+    {{ else }}
+      <p>Дисциплины пока не добавлены.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

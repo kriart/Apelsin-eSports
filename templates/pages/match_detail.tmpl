@@ -1,0 +1,30 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ withAuth "/matches" .Session.Authenticated }}">← К списку матчей</a>
+  <article class="form-card">
+    <div class="section-head">
+      <div>
+        <h1>{{ matchDate .Item.Date }} — {{ formatGame .Item.Game }} vs {{ .Item.Opponent }}</h1>
+        <p class="page-lead">{{ .Item.Event }} · {{ .Item.Status }}{{ if .Item.Score }} · {{ .Item.Score }}{{ end }}</p>
+      </div>
+      {{ if isAdmin .Session }}
+        <div class="article__actions">
+          <a class="filters__btn" href="{{ .EditURL }}">Редактировать</a>
+          <form method="post" action="{{ .DeleteURL }}" class="inline-form">
+            <button class="filters__btn filters__btn--danger" type="submit">Удалить</button>
+          </form>
+        </div>
+      {{ end }}
+    </div>
+    {{ if .Item.Teams }}
+      <div class="match__details-grid">
+        {{ range .Item.Teams }}
+          {{ template "match_table" . }}
+        {{ end }}
+      </div>
+    {{ else }}
+      <p>Подробная статистика для этого матча пока не добавлена.</p>
+    {{ end }}
+  </article>
+</section>
+{{ end }}

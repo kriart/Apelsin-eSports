@@ -1,0 +1,10 @@
+{{ define "page_content" }}
+<main id="content">
+  {{ if and .Success (ne .Page "news") }}
+    <div class="container">
+      <div class="flash flash--success">{{ .Success }}</div>
+    </div>
+  {{ end }}
+  {{ template "content" . }}
+</main>
+{{ end }}

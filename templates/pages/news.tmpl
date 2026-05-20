@@ -1,0 +1,37 @@
+{{ define "content" }}
+<section class="container news">
+  <div class="section-head">
+    <div>
+      <h2>Новости</h2>
+      <p class="page-lead">Подборка материалов по дисциплине: {{ selectedGame .Game }}</p>
+    </div>
+    <div class="article__actions article__actions--stack">
+      <div class="news__filters filters">
+        <a class="filters__btn {{ if eq .Game "all" }}filters__btn--active{{ end }}" href="{{ withAuth "/news" .Session.Authenticated }}">Все</a>
+        {{ range .Games }}
+          <a class="filters__btn {{ if eq $.Game .Slug }}filters__btn--active{{ end }}" href="{{ withAuthQuery "/news" "game" .Slug $.Session.Authenticated }}">{{ .Name }}</a>
+        {{ end }}
+      </div>
+      {{ if isAdmin .Session }}
+        <div class="filters article__admin-actions">
+          <a class="filters__btn" href="{{ .CreateURL }}">Добавить новость</a>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="news__list">
+    {{ range .News }}
+      {{ template "news_card" (newsCard . $.Session.Authenticated) }}
+    {{ else }}
+      <p>Под выбранный фильтр новости пока не опубликованы.</p>
+    {{ end }}
+  </div>
+
+  {{ if gt .TotalPages 1 }}
+    <div class="pagination">
+      <span>Страница {{ .CurrentPage }} из {{ .TotalPages }}</span>
+    </div>
+  {{ end }}
+</section>
+{{ end }}

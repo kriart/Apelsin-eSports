@@ -1,0 +1,48 @@
+{{ define "content" }}
+<section id="news-section" class="container">
+  <h2>Важные новости</h2>
+
+  <div class="carousel" id="news-carousel">
+    <div class="carousel__slides" id="news-slides">
+      {{ if .Featured }}
+        {{ range .Featured }}
+          <div class="carousel__slide" style="background-image: url('{{ articleImage .Image }}');">
+            <div class="carousel__content">
+              <h3><a href="{{ newsURL .ID $.Session.Authenticated }}">{{ .Title }}</a></h3>
+              <small>{{ .Date }} — {{ formatGame .Game }}</small>
+              <p>{{ truncate .Content 240 }}</p>
+            </div>
+          </div>
+        {{ end }}
+      {{ else }}
+        <div class="carousel__slide">
+          <div class="carousel__content"><p>Пока нет важных новостей.</p></div>
+        </div>
+      {{ end }}
+    </div>
+
+    <button class="carousel__btn carousel__btn--prev" id="news-prev" aria-label="Предыдущая новость" type="button">❮</button>
+    <button class="carousel__btn carousel__btn--next" id="news-next" aria-label="Следующая новость" type="button">❯</button>
+  </div>
+</section>
+
+<section id="news-list-section" class="container news">
+  <div class="section-head">
+    <h2>Все новости</h2>
+    <div class="news__filters filters">
+      <a class="filters__btn {{ if eq .Game "all" }}filters__btn--active{{ end }}" href="{{ withAuth "/" .Session.Authenticated }}">Все</a>
+      {{ range .Games }}
+        <a class="filters__btn {{ if eq $.Game .Slug }}filters__btn--active{{ end }}" href="{{ withAuthQuery "/" "game" .Slug $.Session.Authenticated }}">{{ .Name }}</a>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="news__list">
+    {{ range .News }}
+      {{ template "news_card" (newsCard . $.Session.Authenticated) }}
+    {{ else }}
+      <p>Новостей пока нет.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

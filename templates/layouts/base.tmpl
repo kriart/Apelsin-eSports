@@ -1,0 +1,17 @@
+{{ define "base" }}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }}</title>
+  {{ template "shared_head" . }}
+</head>
+<body data-page="{{ .Page }}">
+  {{ template "header" . }}
+  {{ template "page_content" . }}
+  {{ template "footer" . }}
+  {{ template "shared_scripts" . }}
+</body>
+</html>
+{{ end }}

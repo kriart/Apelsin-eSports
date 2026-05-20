@@ -1,0 +1,87 @@
+{{ define "content" }}
+<section class="roster__hero">
+  <div class="roster__hero-card">
+    <h1>Наши составы</h1>
+    <div>
+      {{ range $index, $game := .Games }}{{ if gt $index 0 }} · {{ end }}{{ $game.Name }}{{ end }}
+    </div>
+  </div>
+</section>
+
+<section id="rosters-section" class="container roster">
+  <div class="section-head">
+    <h2>Выберите дисциплину</h2>
+    <div class="article__actions article__actions--stack">
+      <div class="roster__filters filters">
+        {{ range .Games }}
+          <a class="filters__btn {{ if eq $.Game .Slug }}filters__btn--active{{ end }}" href="{{ withAuthQuery "/rosters" "game" .Slug $.Session.Authenticated }}">{{ .Name }}</a>
+        {{ end }}
+      </div>
+      {{ if isAdmin .Session }}
+        <div class="filters article__admin-actions">
+          <a class="filters__btn" href="{{ .GamesURL }}">Дисциплины</a>
+          <a class="filters__btn" href="{{ .TeamsURL }}">Команды</a>
+          <a class="filters__btn" href="{{ .PlayersURL }}">Игроки</a>
+          <a class="filters__btn" href="{{ .MatchesURL }}">Матчи</a>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+
+  <h3>Игроки</h3>
+  <div class="roster__cards">
+    {{ range .Players }}
+      {{ template "player_card" . }}
+    {{ else }}
+      <p>Состав пока не объявлен.</p>
+    {{ end }}
+  </div>
+
+  <h3>Ближайшие матчи</h3>
+  <div class="roster__match-cards">
+    {{ range .Upcoming }}
+      <div class="match-wrapper">
+        <div class="roster__match-card">
+          <div class="roster__match-card__main">
+            <strong>{{ matchDate .Date }}</strong> — {{ formatGame .Game }} vs {{ .Opponent }} ({{ .Event }})
+          </div>
+          <div class="roster__match-card__actions">
+            <button class="btn-icon" type="button" disabled aria-label="Детали появятся после матча">▼</button>
+          </div>
+        </div>
+      </div>
+    {{ else }}
+      <p>Ближайших матчей пока нет.</p>
+    {{ end }}
+  </div>
+
+  <h3>Прошедшие матчи</h3>
+  <div class="match-cards">
+    {{ range .Past }}
+      <div class="match-wrapper">
+        <div class="roster__match-card roster__match-card--past">
+          <div class="roster__match-card__main">
+            <strong>{{ matchDate .Date }}</strong> — {{ formatGame .Game }} vs {{ .Opponent }} ({{ .Event }}){{ if .Score }} — {{ .Score }}{{ end }}
+          </div>
+          {{ if .Teams }}
+            <div class="roster__match-card__actions">
+              <button class="btn-icon match__toggle" type="button" aria-expanded="false" aria-label="Показать детали матча">▼</button>
+            </div>
+          {{ end }}
+        </div>
+        {{ if .Teams }}
+          <div class="match__details" hidden>
+            <div class="match__details-grid">
+              {{ range .Teams }}
+                {{ template "match_table" . }}
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+      </div>
+    {{ else }}
+      <p>Пока нет прошедших матчей.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,21 @@
+{{ define "content" }}
+<section class="container">
+  <a class="back-link" href="{{ withAuth "/games" .Session.Authenticated }}">← Ко всем дисциплинам</a>
+  <article class="entity-card entity-card--wide">
+    <div class="section-head">
+      <div>
+        <div class="entity-card__meta">{{ .Item.Slug }}</div>
+        <h1>{{ .Item.Name }}</h1>
+      </div>
+      {{ if isAdmin .Session }}
+        <div class="article__actions">
+          <a class="filters__btn" href="{{ .EditURL }}">Редактировать</a>
+          <form method="post" action="{{ .DeleteURL }}" class="inline-form">
+            <button class="filters__btn filters__btn--danger" type="submit">Удалить</button>
+          </form>
+        </div>
+      {{ end }}
+    </div>
+  </article>
+</section>
+{{ end }}

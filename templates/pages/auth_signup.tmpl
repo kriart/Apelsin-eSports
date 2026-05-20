@@ -1,0 +1,26 @@
+{{ define "content" }}
+<section class="contacts">
+  <article class="contacts__card" style="max-width: 540px; margin: 0 auto;">
+    <h1>{{ .FormTitle }}</h1>
+    <p>Создайте аккаунт, чтобы писать комментарии и пользоваться пользовательской сессией.</p>
+    {{ if .Error }}
+      <div class="contacts__success" style="margin-bottom: 1rem; background: rgba(148,27,27,0.22); border-color: rgba(223,75,75,0.45); color: #ffd4d4;">{{ .Error }}</div>
+    {{ end }}
+    <form class="contacts__form" action="{{ .Action }}" method="post">
+      <input type="hidden" name="next" value="{{ .Next }}">
+      <label class="contacts__field">
+        <span>Email</span>
+        <input type="email" name="email" value="{{ .Values.Email }}" required>
+      </label>
+      <label class="contacts__field">
+        <span>Пароль</span>
+        <input type="password" name="password" minlength="8" required>
+      </label>
+      <div class="contacts__actions">
+        <button class="contacts__submit" type="submit">{{ .SubmitLabel }}</button>
+        <a class="filters__btn" href="{{ .AlternativeURL }}">{{ .AlternativeCTA }}</a>
+      </div>
+    </form>
+  </article>
+</section>
+{{ end }}
