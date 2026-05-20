@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: apelsin-esports
+    runtime: go
+    plan: free
+    buildCommand: go build -buildvcs=false -o app ./cmd/app
+    startCommand: ./app
+    envVars:
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_REGION
+        value: ru-central1
+      - key: S3_ENDPOINT
+        value: https://storage.yandexcloud.net
+      - key: S3_BUCKET
+        value: apelsin-esports
+      - key: S3_PUBLIC_BASE_URL
+        value: https://storage.yandexcloud.net/apelsin-esports
+      - key: STORAGE_DRIVER
+        value: s3

@@ -1,0 +1,267 @@
+"""
+GraphQL schema for the Apelsin eSports domain.
+"""
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+directive @goField(forceResolver: Boolean, name: String, omittable: Boolean) on INPUT_FIELD_DEFINITION | FIELD_DEFINITION
+
+enum MatchStatus {
+  upcoming
+  past
+}
+
+type Query {
+  games(page: Int = 1, perPage: Int = 20): GamePage!
+  game(id: Int!): Game!
+
+  news(game: String = "all", page: Int = 1, perPage: Int = 10): NewsArticlePage!
+  featuredNews(limit: Int = 3): [NewsArticle!]!
+  newsArticle(id: Int!): NewsArticle!
+
+  comments(articleID: Int!, page: Int = 1, perPage: Int = 10): CommentPage!
+  comment(articleID: Int!, id: Int!): Comment!
+
+  teams(game: String = "all", page: Int = 1, perPage: Int = 20): TeamPage!
+  team(id: Int!): Team!
+
+  players(game: String = "all", teamID: Int, page: Int = 1, perPage: Int = 20): PlayerPage!
+  player(id: Int!): Player!
+
+  matches(game: String = "all", status: MatchStatus, page: Int = 1, perPage: Int = 20): MatchPage!
+  match(id: Int!): Match!
+
+  history(page: Int = 1, perPage: Int = 20): HistoryEventPage!
+  historyEvent(id: Int!): HistoryEvent!
+}
+
+type Mutation {
+  createGame(input: GameInput!): Game!
+  updateGame(id: Int!, input: GameInput!): Game!
+  deleteGame(id: Int!): Boolean!
+
+  createNews(input: NewsArticleInput!): NewsArticle!
+  updateNews(id: Int!, input: NewsArticleInput!): NewsArticle!
+  deleteNews(id: Int!): Boolean!
+
+  createComment(articleID: Int!, input: CommentInput!): Comment!
+  updateComment(articleID: Int!, id: Int!, input: CommentInput!): Comment!
+  deleteComment(articleID: Int!, id: Int!): Boolean!
+
+  createTeam(input: TeamInput!): Team!
+  updateTeam(id: Int!, input: TeamInput!): Team!
+  deleteTeam(id: Int!): Boolean!
+
+  createPlayer(input: PlayerInput!): Player!
+  updatePlayer(id: Int!, input: PlayerInput!): Player!
+  deletePlayer(id: Int!): Boolean!
+
+  createMatch(input: MatchInput!): Match!
+  updateMatch(id: Int!, input: MatchInput!): Match!
+  deleteMatch(id: Int!): Boolean!
+
+  createHistoryEvent(input: HistoryEventInput!): HistoryEvent!
+  updateHistoryEvent(id: Int!, input: HistoryEventInput!): HistoryEvent!
+  deleteHistoryEvent(id: Int!): Boolean!
+}
+
+type Game {
+  id: Int!
+  slug: String!
+  name: String!
+  teams(page: Int = 1, perPage: Int = 20): TeamPage! @goField(forceResolver: true)
+  news(page: Int = 1, perPage: Int = 10): NewsArticlePage! @goField(forceResolver: true)
+}
+
+type NewsArticle {
+  id: Int!
+  title: String!
+  date: String!
+  gameSlug: String!
+  summary: String!
+  body: String!
+  image: String!
+  featured: Boolean!
+  game: Game! @goField(forceResolver: true)
+  comments(page: Int = 1, perPage: Int = 10): CommentPage! @goField(forceResolver: true)
+}
+
+type Comment {
+  id: Int!
+  newsArticleID: Int!
+  authorName: String!
+  body: String!
+  createdAt: String!
+  updatedAt: String!
+  article: NewsArticle! @goField(forceResolver: true)
+}
+
+type Team {
+  id: Int!
+  gameID: Int!
+  gameSlug: String!
+  name: String!
+  description: String!
+  game: Game! @goField(forceResolver: true)
+  players(page: Int = 1, perPage: Int = 20): PlayerPage! @goField(forceResolver: true)
+  matches(status: MatchStatus, page: Int = 1, perPage: Int = 20): MatchPage! @goField(forceResolver: true)
+}
+
+type Player {
+  id: Int!
+  teamID: Int!
+  teamName: String!
+  name: String!
+  nickname: String!
+  gameSlug: String!
+  rating: String!
+  photo: String!
+  socialLinks: [SocialLink!]!
+  team: Team! @goField(forceResolver: true)
+  game: Game! @goField(forceResolver: true)
+}
+
+type SocialLink {
+  platform: String!
+  url: String!
+}
+
+type Match {
+  id: Int!
+  teamID: Int!
+  gameSlug: String!
+  opponent: String!
+  date: String!
+  event: String!
+  status: MatchStatus!
+  score: String!
+  team: Team! @goField(forceResolver: true)
+  game: Game! @goField(forceResolver: true)
+  teams: [MatchTeam!]!
+}
+
+type MatchTeam {
+  name: String!
+  players: [MatchPlayer!]!
+}
+
+type MatchPlayer {
+  nickname: String!
+  kills: String!
+  deaths: String!
+  assists: String!
+}
+
+type HistoryEvent {
+  id: Int!
+  title: String!
+  date: String!
+  event: String!
+}
+
+type GamePage {
+  items: [Game!]!
+  total: Int!
+  page: Int!
+  perPage: Int!
+  totalPages: Int!
+}
+
+type NewsArticlePage {
+  items: [NewsArticle!]!
+  total: Int!
+  page: Int!
+  perPage: Int!
+  totalPages: Int!
+}
+
+type CommentPage {
+  items: [Comment!]!
+  total: Int!
+  page: Int!
+  perPage: Int!
+  totalPages: Int!
+}
+
+type TeamPage {
+  items: [Team!]!
+  total: Int!
+  page: Int!
+  perPage: Int!
+  totalPages: Int!
+}
+
+type PlayerPage {
+  items: [Player!]!
+  total: Int!
+  page: Int!
+  perPage: Int!
+  totalPages: Int!
+}
+
+type MatchPage {
+  items: [Match!]!
+  total: Int!
+  page: Int!
+  perPage: Int!
+  totalPages: Int!
+}
+
+type HistoryEventPage {
+  items: [HistoryEvent!]!
+  total: Int!
+  page: Int!
+  perPage: Int!
+  totalPages: Int!
+}
+
+input GameInput {
+  name: String!
+  slug: String!
+}
+
+input NewsArticleInput {
+  title: String!
+  game: String!
+  summary: String!
+  body: String!
+  image: String!
+  featured: Boolean!
+  publishedAt: String!
+}
+
+input CommentInput {
+  authorName: String!
+  body: String!
+}
+
+input TeamInput {
+  game: String!
+  name: String!
+  description: String!
+}
+
+input PlayerInput {
+  teamID: Int!
+  name: String!
+  nickname: String!
+  rating: String!
+  photo: String!
+}
+
+input MatchInput {
+  teamID: Int!
+  opponent: String!
+  event: String!
+  date: String!
+  status: MatchStatus!
+  score: String!
+}
+
+input HistoryEventInput {
+  title: String!
+  description: String!
+  eventYear: String!
+}
